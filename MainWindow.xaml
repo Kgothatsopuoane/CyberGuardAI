@@ -1,0 +1,228 @@
+﻿<Window x:Class="CyberGuardAI.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:CyberGuardAI"
+        mc:Ignorable="d"
+        Title="CyberGuardAI"
+        Height="500"
+        Width="900"
+        WindowStartupLocation="CenterScreen"
+        Background="#0F172A">
+
+    <Grid>
+
+        <!-- MAIN BORDER -->
+        <Border
+            Margin="15"
+            CornerRadius="20"
+            Background="#111827"
+            BorderBrush="#00FF99"
+            BorderThickness="2">
+
+            <Grid>
+
+                <!-- TOP HEADER -->
+                <Border
+                    Height="80"
+                    VerticalAlignment="Top"
+                    Background="#1E293B"
+                    CornerRadius="20,20,0,0">
+
+                    <Grid>
+
+                        <!-- LOGO -->
+                        <Image
+                            Source="/logo.png"
+                            Width="60"
+                            Height="60"
+                            HorizontalAlignment="Left"
+                            Margin="20,10,0,10"/>
+
+                        <!-- TITLE -->
+                        <TextBlock
+                            Text="CyberGuardAI"
+                            FontSize="30"
+                            FontWeight="Bold"
+                            Foreground="#00FF99"
+                            HorizontalAlignment="Center"
+                            VerticalAlignment="Center"
+                            FontFamily="Arial Rounded MT Bold"/>
+
+                    </Grid>
+                </Border>
+
+                <!-- HOME GRID -->
+                <Grid x:Name="home_grid" Visibility="Visible">
+
+                    <StackPanel
+                        VerticalAlignment="Center"
+                        HorizontalAlignment="Center">
+
+                        <!-- BIG LOGO -->
+                        <Image
+                            Source="/logo.png"
+                            Width="180"
+                            Height="180"
+                            Margin="0,0,0,20"/>
+
+                        <!-- WELCOME -->
+                        <TextBlock
+                            Text="Welcome to CyberGuardAI"
+                            Foreground="White"
+                            FontSize="24"
+                            FontWeight="Bold"
+                            HorizontalAlignment="Center"
+                            Margin="0,0,0,10"/>
+
+                        <TextBlock
+                            Text="Your cybersecurity awareness assistant"
+                            Foreground="#CBD5E1"
+                            FontSize="14"
+                            HorizontalAlignment="Center"
+                            Margin="0,0,0,30"/>
+
+                        <!-- BUTTON -->
+                        <Button
+                            Height="45"
+                            Width="250"
+                            Content="Proceed"
+                            Background="#00FF99"
+                            Foreground="Black"
+                            FontWeight="Bold"
+                            FontSize="16"
+                            BorderThickness="0"
+                            Cursor="Hand"
+                            Click="proceed"/>
+
+                    </StackPanel>
+
+                </Grid>
+
+                <!-- USERNAME GRID -->
+                <Grid x:Name="username_grid" Visibility="Hidden">
+
+                    <Border
+                        Width="400"
+                        Height="300"
+                        Background="#1E293B"
+                        CornerRadius="15"
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Center">
+
+                        <StackPanel Margin="30">
+
+                            <!-- TITLE -->
+                            <TextBlock
+                                Text="User Authentication"
+                                FontSize="24"
+                                FontWeight="Bold"
+                                Foreground="#00FF99"
+                                HorizontalAlignment="Center"
+                                Margin="0,0,0,20"/>
+
+                            <!-- INPUT -->
+                            <TextBox
+                                x:Name="usernames_input"
+                                Height="40"
+                                FontSize="16"
+                                Padding="10"
+                                Background="#0F172A"
+                                Foreground="White"
+                                BorderBrush="#00FF99"
+                                Margin="0,0,0,15"/>
+
+                            <!-- ERROR -->
+                            <TextBlock
+                                x:Name="error_message"
+                                Text=""
+                                Foreground="Red"
+                                FontWeight="Bold"
+                                Margin="0,0,0,15"
+                                TextAlignment="Center"/>
+
+                            <!-- BUTTON -->
+                            <Button
+                                Height="40"
+                                Content="Login"
+                                Background="#00FF99"
+                                Foreground="Black"
+                                FontWeight="Bold"
+                                FontSize="16"
+                                BorderThickness="0"
+                                Cursor="Hand"
+                                Click="submit_name"/>
+
+                        </StackPanel>
+                    </Border>
+
+                </Grid>
+
+                <!-- CHAT GRID -->
+                <Grid x:Name="chat_grid" Visibility="Hidden">
+
+                    <!-- CHAT AREA -->
+                    <Border
+                        Margin="20,100,20,100"
+                        Background="#0F172A"
+                        CornerRadius="15"
+                        BorderBrush="#00FF99"
+                        BorderThickness="2">
+
+                        <ListView
+                            x:Name="chats"
+                            Background="Transparent"
+                            Foreground="White"
+                            BorderThickness="0"
+                            FontSize="14"/>
+                    </Border>
+
+                    <!-- INPUT AREA -->
+                    <Border
+                        Height="70"
+                        Margin="20,0,20,20"
+                        VerticalAlignment="Bottom"
+                        Background="#1E293B"
+                        CornerRadius="15">
+
+                        <Grid>
+
+                            <!-- QUESTION BOX -->
+                            <TextBox
+                                x:Name="question"
+                                Height="45"
+                                Margin="15,0,170,0"
+                                VerticalAlignment="Center"
+                                FontSize="14"
+                                Padding="10"
+                                Background="#0F172A"
+                                Foreground="White"
+                                BorderBrush="#00FF99"/>
+
+                            <!-- SEND BUTTON -->
+                            <Button
+                                Height="45"
+                                Width="130"
+                                Content="Send"
+                                HorizontalAlignment="Right"
+                                Margin="0,0,15,0"
+                                VerticalAlignment="Center"
+                                Background="#00FF99"
+                                Foreground="Black"
+                                FontWeight="Bold"
+                                FontSize="14"
+                                BorderThickness="0"
+                                Cursor="Hand"
+                                Click="send"/>
+
+                        </Grid>
+                    </Border>
+
+                </Grid>
+
+            </Grid>
+        </Border>
+
+    </Grid>
+</Window>
